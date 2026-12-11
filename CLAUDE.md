@@ -46,11 +46,11 @@ Reference screenshots saved at `/tmp/mohammadhameed_*.png` for visual comparison
 ```
 app/
   layout.tsx         — root layout, fonts (Jakarta + Wreath/Typekit), metadata (hudwahab.com, "Hud Wahab")
-  page.tsx           — Hero → Work → Writing → About → CV on request → Contact → Footer
+  page.tsx           — Hero → Work → Writing → About → Contact → Footer
 components/
   SiteNav.tsx, HeroSection.tsx, WorkSection.tsx (3 open projects), WritingSection.tsx (Zenodo + Scholar),
-  AboutSection.tsx, CvSection.tsx ("CV on request" + email; no CV file is published),
-  ContactSection.tsx (email + LinkedIn, one line linking multimodeai.com),
+  AboutSection.tsx,
+  ContactSection.tsx (email + "CV on request" line, no CV file is published; LinkedIn; one line linking multimodeai.com),
   SiteFooter.tsx, FadeIn.tsx (ONLY "use client" component)
 public/token-burn/   — static Token Burn dashboard snapshot, no longer linked from the page;
                        refresh with `npm run refresh:burn` (source repo: ~/Developments/token-burn-dashboard)

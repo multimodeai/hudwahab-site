@@ -37,6 +37,7 @@ export default function ContactSection() {
                 hudwahab@gmail.com
                 <Arrow />
               </a>
+              <p className="text-base text-n-500 px-8 -mt-1">CV on request by email.</p>
               <a
                 href="https://www.linkedin.com/in/hudwahab/"
                 target="_blank"
