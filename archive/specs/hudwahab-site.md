@@ -1,3 +1,5 @@
+RETIRED (11 Dec 2026): this spec describes the old services site and is no longer current. Do not build or verify against it. The current rules are in CLAUDE.md.
+
 === PROJECT SPECIFICATION ===
 Project: hudwahab-site v1
 Date: 2026-06-09
