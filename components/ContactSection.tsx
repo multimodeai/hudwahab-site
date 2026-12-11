@@ -1,5 +1,5 @@
 const rowCls =
-  "flex items-center justify-between gap-6 rounded-2xl border border-n-200 px-8 py-6 text-lg font-medium text-n-900 hover:border-n-400 transition-colors";
+  "flex items-center justify-between gap-3 md:gap-6 rounded-2xl border border-n-200 px-4 md:px-8 py-6 text-base md:text-lg font-medium [overflow-wrap:anywhere] text-n-900 hover:border-n-400 transition-colors";
 
 const Arrow = () => (
   <svg
@@ -22,7 +22,7 @@ export default function ContactSection() {
   return (
     <section id="contact" className="py-16">
       <div className="max-w-[1400px] mx-auto px-8">
-        <div className="bg-white rounded-3xl shadow-card p-10 md:p-16">
+        <div className="bg-white rounded-3xl shadow-card p-6 md:p-16">
           <div className="flex flex-col md:flex-row gap-10 md:items-center md:justify-between">
             <div>
               <p className="text-xs font-semibold tracking-widest text-n-400 uppercase mb-4">
@@ -37,7 +37,7 @@ export default function ContactSection() {
                 hudwahab@gmail.com
                 <Arrow />
               </a>
-              <p className="text-base text-n-500 px-8 -mt-1">CV on request by email.</p>
+              <p className="text-base text-n-500 px-4 md:px-8 -mt-1">CV on request by email.</p>
               <a
                 href="https://www.linkedin.com/in/hudwahab/"
                 target="_blank"
