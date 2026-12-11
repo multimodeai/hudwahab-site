@@ -3,8 +3,8 @@ import Image from "next/image";
 const paragraphs = [
   "I trained as a physicist (PhD, University of New South Wales) and have spent seven years building ML that has to work on real data.",
   "Today I am technical lead on a Space Force-funded detection system that runs on small edge computers, where every experiment is written down before it is scored.",
-  "Before that I built an on-prem LLM that writes security fixes, now a US patent application, and Bayesian optimization tools for autonomous manufacturing research.",
-  "Awarded about $3.6M in federal research funding (NASA EPSCoR, Navy SBIR, US Space Force SBIR).",
+  "Many organisations, healthcare first, cannot send their data to outside AI models. The work I care about is private AI that runs on their own hardware, like the on-prem LLM I built that writes security fixes (now a US patent application).",
+  "Before that, Bayesian optimization tools for autonomous manufacturing research. I have worked on projects with $3.6M+ in federal research funding (NASA EPSCoR, Navy SBIR, US Space Force SBIR).",
   "I live in Fort Collins, Colorado, and I am usually somewhere near a trail.",
 ];
 
