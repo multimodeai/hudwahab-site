@@ -4,9 +4,9 @@ Project instructions for Claude Code when working on hudwahab-site.
 
 ## Project Overview
 
-hudwahab-site is the personal portfolio and services site for Hud Wahab, founder of Multimode AI LLC. It is a Next.js 14 App Router site deployed on Vercel. The site consolidates personal brand (proof of work, background, identity) with service packages (Stripe-linked) in a single destination — inspired closely by the visual design of https://www.mohammadhameed.dev/.
+hudwahab-site is the personal site for Hud Wahab: what he builds, proof that opens, and how to reach him. It is a Next.js 14 App Router site deployed on Vercel — inspired closely by the visual design of https://www.mohammadhameed.dev/.
 
-The site will eventually live at multimodeai.com (replacing the current site) OR hudwahab.com — TBD. The canonical domain decision is deferred until after the build is complete and reviewed.
+The canonical domain is hudwahab.com.
 
 ## Design Reference
 
@@ -41,41 +41,24 @@ Reference screenshots saved at `/tmp/mohammadhameed_*.png` for visual comparison
 
 ## Architecture
 
-**Two pages** (mirrors mohammadhameed.dev: minimal Home + detailed About me):
+**One page** (the old /about-me redirects to `/#about`):
 
 ```
 app/
-  layout.tsx         — root layout, fonts (Jakarta + Wreath/Typekit), metadata
-  page.tsx           — HOME: Hero → Skills → MoreAboutMe pill → ServicesTeaser → Contact → Footer
-  about-me/page.tsx  — ABOUT: Hero(river photo) → Background → Credibility → Work → Services(Stripe) → Contact → Footer
-  globals.css        — Tailwind base, body: #fafafa
-
+  layout.tsx         — root layout, fonts (Jakarta + Wreath/Typekit), metadata (hudwahab.com, "Hud Wahab")
+  page.tsx           — Hero → Work → Writing → About → CV on request → Contact → Footer
 components/
-  SiteNav.tsx        — sticky nav: Wreath logo | Home/About me (active prop) | "Let's Chat" pill
-  HeroSection.tsx    — reusable; props: label/greeting/heading/meta/imageSrc/imageAlt/imagePosition
-  SkillsSection.tsx  — 2×2 grid of white capability cards
-  MoreAboutMe.tsx    — pill button → /about-me (home only)
-  ServicesTeaser.tsx — single funnel card on home, CTA "See packages" → /about-me#services
-  ServicesSection.tsx — 3 service cards w/ LIVE Stripe links (deposit-first); about-me only
-  CredibilitySection.tsx — stats row: $3M+ grants · 20+ pubs · 10+ yrs
-  WorkSection.tsx    — selected proof-of-work (ProWasl, Bayanlab, mm-cli — real links)
-  BackgroundSection.tsx — "My Background" prose card (about-me)
-  ContactSection.tsx — contact card
-  FadeIn.tsx         — ONLY "use client" component; scroll fade-in (1.2s)
-  SiteFooter.tsx     — Wreath name + PAGES (Home/About me/Contact) + LINKS (GitHub/LinkedIn/Substack icons)
-
-specs/               — spec files for mm harness verify
-
-public/token-burn/   — static Token Burn dashboard (vanilla HTML/JS), light-themed to match
-                       the site; linked from Selected Work at /token-burn/index.html.
-                       SNAPSHOT of local-log token usage — refresh with `npm run refresh:burn`
-                       (source repo: ~/Developments/token-burn-dashboard). data.json is a
-                       scrubbed aggregate; eyeball byProject for client names before pushing.
+  SiteNav.tsx, HeroSection.tsx, WorkSection.tsx (3 open projects), WritingSection.tsx (Zenodo + Scholar),
+  AboutSection.tsx, CvSection.tsx ("CV on request" + email; no CV file is published),
+  ContactSection.tsx (email + LinkedIn, one line linking multimodeai.com),
+  SiteFooter.tsx, FadeIn.tsx (ONLY "use client" component)
+public/token-burn/   — static Token Burn dashboard snapshot, no longer linked from the page;
+                       refresh with `npm run refresh:burn` (source repo: ~/Developments/token-burn-dashboard)
 ```
 
 **Photos: served from Cloudinary** (cloud `nmcore`), NOT committed to git (`/public/*.{png,jpg,jpeg}` is gitignored). `next.config.mjs` allows `res.cloudinary.com/nmcore/**` in `images.remotePatterns`.
 - home hero  = `https://res.cloudinary.com/nmcore/image/upload/hud_rerofh`
-- about hero = `https://res.cloudinary.com/nmcore/image/upload/hud-river_qg866f`
+- about photo = `https://res.cloudinary.com/nmcore/image/upload/hud-river_qg866f`
 
 Use Next `<Image>` (never `<img>`). To add a new photo: upload to Cloudinary (`nmcore`) and reference its delivery URL — don't commit image files.
 
@@ -115,20 +98,9 @@ fontFamily: {
 }
 ```
 
-## Service Packages & Stripe (LIVE)
+## Service packages
 
-Three packages on `/about-me` (`ServicesSection.tsx`). **Deposit-first** model: only Strategy Session is full-price instant checkout; Sprint & Retainer take a refundable deposit, then scope on a call.
-
-| Package | Shown price | Checkout | Live Payment Link |
-|---|---|---|---|
-| AI Agent Sprint | From $12,000 | $500 deposit (one-time) | `buy.stripe.com/...0Fi01` |
-| Strategy Session | $750 | $750 (one-time) | `buy.stripe.com/...0Fi00` |
-| Retainer | $6,000/mo | $500 deposit (one-time) | `buy.stripe.com/...0Fi02` |
-
-- Links are **LIVE** (real charges) on the **Multimode AI LLC** Stripe account (`acct_1QkFegEJWLDOpBSG`, hudwahab@gmail.com, charges + payouts enabled). Hardcoded in the `STRIPE` const at the top of `components/ServicesSection.tsx`.
-- Home page uses a single `ServicesTeaser` card (CTA "See packages" → `/about-me#services`) — a funnel, not checkout. Only `/about-me` has real Stripe buttons.
-- **Stripe CLI:** `STRIPE_SECRET_KEY` (sk_live) lives in gitignored `.env`. To create/update links without the macOS keychain prompt: `set -a; . ./.env; set +a` then `stripe <cmd> --api-key "$STRIPE_SECRET_KEY"`. Add `--live` is NOT needed when passing an sk_live key directly. Test-mode equivalents exist (`buy.stripe.com/test_...`) for safe end-to-end testing.
-- Customer email is always collected at checkout (name with card) — visible in Stripe Dashboard → Payments; contact buyers from there.
+The paid packages and Stripe checkout links are moving to multimodeai.com; do not add prices or checkout buttons to this site.
 
 ## Commands
 
@@ -137,10 +109,6 @@ npm run dev          # local dev server :3000
 npm run build        # production build (must pass before deploy)
 npm run lint         # ESLint check
 npm run refresh:burn # rebuild Token Burn snapshot from local logs -> public/token-burn
-
-# Spec tooling (run from project root)
-mm spec new hudwahab-site     # 3-phase interview → specs/hudwahab-site.md
-mm harness verify             # verify codebase against spec
 ```
 
 ## Git Commit Guidelines
