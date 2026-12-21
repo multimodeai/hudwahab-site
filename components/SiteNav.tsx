@@ -1,12 +1,13 @@
 import Link from "next/link";
 
-interface SiteNavProps {
-  active?: "home" | "about";
-}
+const links = [
+  { href: "/#work", label: "Work" },
+  { href: "/#writing", label: "Writing" },
+  { href: "/#about", label: "About" },
+];
 
-export default function SiteNav({ active = "home" }: SiteNavProps) {
+export default function SiteNav() {
   const linkBase = "text-base font-medium transition-colors";
-  const activeCls = "text-accent";
   const idleCls = "text-n-600 hover:text-n-900";
 
   return (
@@ -16,22 +17,13 @@ export default function SiteNav({ active = "home" }: SiteNavProps) {
           Hud Wahab
         </Link>
         <ul className="hidden md:flex items-center gap-8">
-          <li>
-            <Link
-              href="/"
-              className={`${linkBase} ${active === "home" ? activeCls : idleCls}`}
-            >
-              Home
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/about-me"
-              className={`${linkBase} ${active === "about" ? activeCls : idleCls}`}
-            >
-              About me
-            </Link>
-          </li>
+          {links.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className={`${linkBase} ${idleCls}`}>
+                {l.label}
+              </Link>
+            </li>
+          ))}
         </ul>
         <a
           href="#contact"

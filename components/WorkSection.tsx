@@ -1,31 +1,21 @@
 const works = [
   {
-    title: "ProWasl",
+    title: "ground-truth",
     description:
-      "Agentic ops platform for SMBs — WhatsApp agents, bookings, halal-vendor verification, and run-level auditing for trustworthy AI-mediated transactions.",
-    href: "https://prowasl.com",
-    external: true,
+      "Checks whether a Quran citation in an AI answer exists, and whether quoted Quran or hadith text matches the source. The check is deterministic, so it is not one AI grading another. Live as a Chrome extension.",
+    href: "https://github.com/multimodeai/ground-truth",
   },
   {
-    title: "Bayanlab",
+    title: "kaya-editor",
     description:
-      "Community data backbone for Muslim events, halal businesses, and halal eateries — aggregating 6+ sources into a canonical, deduplicated API. Starting in CO, expanding nationwide.",
+      "A local browser page for reviewing documents that AI agents write. You mark it up and send notes back; nothing is uploaded.",
+    href: "https://github.com/multimodeai/kaya-editor",
+  },
+  {
+    title: "BayanLab",
+    description:
+      "A data API that merges 6+ public sources into one deduplicated feed of Muslim community events and halal businesses, with paying licensees.",
     href: "https://bayanlab.com",
-    external: true,
-  },
-  {
-    title: "mm-cli",
-    description:
-      "Open-source, provider-agnostic CLI harness and prompt-kit platform — runs on Claude, GPT, or local Ollama. The tooling behind how I ship this fast, in the open.",
-    href: "https://github.com/multimodeai/mm-cli/tree/main",
-    external: true,
-  },
-  {
-    title: "Token Burn Dashboard",
-    description:
-      "A GitHub-style view of my daily AI token usage — Claude Code and Codex, counted exactly from my own local logs. I instrument what I ship.",
-    href: "/token-burn",
-    external: true,
   },
 ];
 
@@ -33,14 +23,16 @@ export default function WorkSection() {
   return (
     <section id="work" className="py-16">
       <div className="max-w-[1400px] mx-auto px-8">
-        <p className="text-xs font-semibold tracking-widest text-n-400 uppercase mb-8">SELECTED WORK</p>
+        <p className="text-xs font-semibold tracking-widest text-n-400 uppercase mb-8">
+          WORK THAT OPENS
+        </p>
         <ul className="flex flex-col divide-y divide-n-200">
           {works.map((work) => (
             <li key={work.title}>
               <a
                 href={work.href}
-                target={work.external ? "_blank" : undefined}
-                rel={work.external ? "noopener noreferrer" : undefined}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-start justify-between py-6 group hover:opacity-70 transition-opacity"
               >
                 <div>
@@ -57,6 +49,7 @@ export default function WorkSection() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   className="text-n-400 group-hover:text-n-900 transition-colors flex-shrink-0 mt-1 ml-4"
+                  aria-hidden="true"
                 >
                   <path d="M4 16L16 4M8 4H16V12" />
                 </svg>

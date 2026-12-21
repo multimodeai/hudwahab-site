@@ -13,27 +13,21 @@ export default function SiteFooter() {
               PAGES
             </p>
             <ul className="flex flex-col gap-3">
-              <li>
-                <Link href="/" className="text-n-600 hover:text-n-900 text-sm transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about-me"
-                  className="text-n-600 hover:text-n-900 text-sm transition-colors"
-                >
-                  About me
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="#contact"
-                  className="text-n-600 hover:text-n-900 text-sm transition-colors"
-                >
-                  Contact
-                </a>
-              </li>
+              {[
+                ["/#work", "Work"],
+                ["/#writing", "Writing"],
+                ["/#about", "About"],
+                ["/#contact", "Contact"],
+              ].map(([href, label]) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="text-n-600 hover:text-n-900 text-sm transition-colors"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
           <div>
@@ -63,7 +57,7 @@ export default function SiteFooter() {
                   </svg>
                 </a>
                 <a
-                  href="https://linkedin.com/in/hudwahab"
+                  href="https://www.linkedin.com/in/hudwahab/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-n-600 hover:text-n-900 transition-colors"
@@ -100,15 +94,7 @@ export default function SiteFooter() {
           </div>
         </div>
         <p className="text-center text-n-400 text-xs mt-12">
-          © 2026 Hud Wahab ·{" "}
-          <a
-            href="https://multimodeai.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-n-600 transition-colors"
-          >
-            Multimode AI LLC
-          </a>
+          © 2026 Hud Wahab
         </p>
       </div>
     </footer>

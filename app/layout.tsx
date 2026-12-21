@@ -8,34 +8,33 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const TITLE = "Hud Wahab: ML engineer";
+const DESCRIPTION =
+  "Hud Wahab is an ML engineer in Colorado who builds ML and LLM systems that hold up on real data, and the checks that show whether they do.";
+
 export const metadata: Metadata = {
-  title: "Hud Wahab — AI Engineer & Founder of Multimode AI",
-  description:
-    "I build private AI agents that handle real business operations. Founder of Multimode AI LLC. Values-aligned, human in the loop.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
-    "AI agent",
-    "AI engineer",
-    "business automation",
-    "Multimode AI",
     "Hud Wahab",
-    "AI consulting",
+    "ML engineer",
+    "machine learning",
+    "LLM evaluation",
+    "Colorado",
   ],
-  icons: { icon: "/favicon.png" },
-  metadataBase: new URL("https://multimodeai.com"),
+  metadataBase: new URL("https://hudwahab.com"),
   openGraph: {
-    title: "Hud Wahab — AI Engineer & Founder of Multimode AI",
-    description:
-      "Private AI agents that handle real business operations. Values-aligned, human in the loop.",
-    url: "https://multimodeai.com",
-    siteName: "Multimode AI",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "https://hudwahab.com",
+    siteName: "Hud Wahab",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Hud Wahab — AI Engineer & Founder of Multimode AI",
-    description:
-      "Private AI agents that handle real business operations. Values-aligned, human in the loop.",
+    title: TITLE,
+    description: DESCRIPTION,
   },
 };
 
